@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitlam Raghavender Das | Managing Director & Business Leader</title>
+<meta name="claude:search" content="Animated professional portfolio website for Pitlam Raghavender Das, Managing Director and business development and operations leader in Hyderabad with 20+ years of experience across franchise retail, sales, marketing and B2B/B2G growth. Navy and cream palette with a saffron dairy accent, scroll animations, counters, a career timeline and a contact section.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3A; --navy-2:#132F55; --navy-3:#1E4272;
+  --cream:#FFF8EE; --cream-2:#FCEFD9; --milk:#FFFFFF;
+  --gold:#F5A623; --gold-2:#FFCB6B; --mint:#2EB89A;
+  --ink:#14213D; --muted:#5B6B82; --line:rgba(11,31,58,.12);
+  --radius:22px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--gold);color:var(--navy)}
+
+/* ---------- Preloader: milk pours into the glass ---------- */
+#preloader{position:fixed;inset:0;background:var(--navy);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;transition:opacity .8s var(--ease),visibility .8s}
+#preloader.done{opacity:0;visibility:hidden}
+.glass{position:relative;width:110px;height:140px;border:3px solid var(--gold-2);border-top:none;border-radius:6px 6px 42px 42px;overflow:hidden;background:rgba(255,255,255,.04)}
+.milk{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--milk),var(--cream-2));animation:fill 1.8s var(--ease) forwards}
+.milk::before{content:"";position:absolute;top:-10px;left:-10%;width:120%;height:20px;background:radial-gradient(circle at 50% 100%,var(--milk) 60%,transparent 62%) 0 0/24px 20px repeat-x;animation:wave 1s linear infinite}
+@keyframes fill{to{height:86%}}
+@keyframes wave{to{background-position:24px 0}}
+.load-text{font-family:"Playfair Display",serif;color:var(--cream);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase;opacity:.8}
+
+/* ---------- Progress, cursor ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--mint));z-index:200;box-shadow:0 0 12px var(--gold)}
+.cursor{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--gold);pointer-events:none;z-index:300;mix-blend-mode:multiply;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;display:none}
+.cursor.big{width:52px;height:52px;background:rgba(245,166,35,.25);border:1.5px solid var(--gold)}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
+
+/* ---------- Navigation ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;transition:background .4s,box-shadow .4s,padding .4s}
+nav.scrolled{background:rgba(11,31,58,.92);backdrop-filter:blur(12px);padding:12px 6vw;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.logo{font-family:"Playfair Display",serif;font-weight:700;color:var(--cream);font-size:1.15rem;letter-spacing:.02em}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--cream);font-size:.88rem;font-weight:500;position:relative;padding:4px 0;opacity:.85}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--gold);transition:width .4s var(--ease)}
+.nav-links a:hover,.nav-links a.active{opacity:1}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
+@media (max-width:860px){
+  .nav-links{position:fixed;inset:0;background:var(--navy);flex-direction:column;justify-content:center;align-items:center;gap:30px;transform:translateX(100%);transition:transform .6s var(--ease)}
+  .nav-links.open{transform:none}
+  .nav-links a{font-size:1.3rem}
+  .menu-btn{display:block;z-index:150}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:120px 6vw 80px;background:radial-gradient(circle at 20% 20%,var(--navy-3),var(--navy) 60%);color:var(--cream);overflow:hidden}
+#drops{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
+.blob{position:absolute;border-radius:45% 55% 60% 40%/50% 40% 60% 50%;filter:blur(40px);opacity:.35;animation:morph 14s ease-in-out infinite alternate;pointer-events:none}
+.blob.b1{width:420px;height:420px;background:var(--gold);top:-120px;left:-120px}
+.blob.b2{width:360px;height:360px;background:var(--mint);bottom:-100px;right:10%;animation-delay:-5s}
+@keyframes morph{0%{border-radius:45% 55% 60% 40%/50% 40% 60% 50%;transform:translate(0,0) rotate(0)}50%{border-radius:60% 40% 35% 65%/40% 60% 40% 60%;transform:translate(40px,-30px) rotate(60deg)}100%{border-radius:40% 60% 55% 45%/60% 45% 55% 40%;transform:translate(-30px,40px) rotate(120deg)}}
+.hero-text{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-2);font-weight:600;margin-bottom:22px;opacity:0;animation:rise .9s .2s var(--ease) forwards}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);transform-origin:left;animation:grow .9s .4s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.9rem);font-weight:700;margin-bottom:14px}
+.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:charIn .8s var(--ease) forwards}
+.hero h1 .gold{color:var(--gold);font-style:italic}
+@keyframes charIn{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.role{font-size:1.2rem;color:var(--cream-2);height:2em;margin:6px 0 22px;opacity:0;animation:rise .9s .9s var(--ease) forwards}
+.role-type{color:var(--gold-2);font-weight:600}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:3px;vertical-align:middle;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:560px;color:rgba(255,248,238,.8);opacity:0;animation:rise .9s 1.1s var(--ease) forwards}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:rise .9s 1.3s var(--ease) forwards}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .3s var(--ease),box-shadow .3s,background .3s;position:relative;overflow:hidden;will-change:transform}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 10px 30px rgba(245,166,35,.35)}
+.btn-gold:hover{box-shadow:0 16px 40px rgba(245,166,35,.55)}
+.btn-ghost{border:1.5px solid rgba(255,248,238,.5);color:var(--cream)}
+.btn-ghost:hover{background:var(--cream);color:var(--navy)}
+.btn .arrow{transition:transform .3s var(--ease)}
+.btn:hover .arrow{transform:translateX(6px)}
+
+.hero-visual{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;opacity:0;animation:rise 1.2s .6s var(--ease) forwards}
+.photo-wrap{position:relative;width:min(380px,80vw);aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .15s linear}
+.photo-frame{position:absolute;inset:0;border-radius:var(--radius);background:linear-gradient(160deg,var(--gold),var(--mint));transform:translate(18px,18px);animation:frameIn 1.2s .9s var(--ease) both}
+@keyframes frameIn{from{transform:translate(-40px,40px) rotate(-6deg);opacity:0}}
+.photo{position:relative;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:var(--radius);background:var(--cream);box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.orbit{position:absolute;inset:-70px;pointer-events:none;animation:spin 26s linear infinite}
+.orbit svg{width:100%;height:100%}
+.orbit text{font-family:Inter,sans-serif;font-size:11px;letter-spacing:4px;fill:var(--gold-2);text-transform:uppercase;font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:var(--cream);color:var(--navy);padding:12px 18px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:10px;animation:float 5s ease-in-out infinite}
+.badge b{font-family:"Playfair Display",serif;font-size:1.35rem;color:var(--mint)}
+.badge.one{left:-40px;bottom:60px}
+.badge.two{right:-30px;top:40px;animation-delay:-2.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:44px;border:2px solid rgba(255,248,238,.5);border-radius:20px;z-index:3}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--gold);border-radius:4px;animation:scrollDot 1.8s infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(18px);opacity:0}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding-top:130px}.hero-text{order:2}.hero-visual{order:1}.hero p.lead{margin:0 auto}.hero-cta{justify-content:center}.badge.one{left:0}.badge.two{right:0}.orbit{inset:-50px}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--gold);color:var(--navy);padding:18px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg) scale(1.03);margin:0 -2vw}
+.marquee-track{display:inline-flex;gap:50px;animation:marq 28s linear infinite;font-family:"Playfair Display",serif;font-size:1.35rem;font-weight:700;font-style:italic}
+.marquee-track span::after{content:"✦";margin-left:50px;font-style:normal;color:var(--navy-2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:120px 6vw;position:relative}
+.kicker{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-bottom:14px;display:block}
+.title{font-size:clamp(2rem,4vw,3.2rem);color:var(--navy);margin-bottom:18px}
+.title em{color:var(--gold);font-style:italic}
+.section-head{max-width:680px;margin-bottom:60px}
+.section-head p{color:var(--muted);font-size:1.02rem}
+
+.reveal{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.from-left{transform:translateX(-70px)}
+.reveal.from-right{transform:translateX(70px)}
+.reveal.zoom{transform:scale(.85) rotate(-3deg)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}.d4{transition-delay:.48s!important}
+
+/* About */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:start}
+.about p.body{color:#2D3B52;font-size:1.05rem;margin-bottom:18px}
+.about p.body strong{color:var(--navy)}
+.quote{margin-top:30px;padding:28px 30px;border-left:4px solid var(--gold);background:#fff;border-radius:0 var(--radius) var(--radius) 0;box-shadow:0 20px 40px rgba(11,31,58,.06);font-family:"Playfair Display",serif;font-style:italic;font-size:1.2rem;color:var(--navy);position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(245,166,35,.25) 50%,transparent 70%);transform:translateX(-100%);transition:transform 1.2s}
+.quote.in::after{transform:translateX(100%)}
+.facts{display:grid;gap:16px}
+.fact{background:#fff;border-radius:18px;padding:22px 24px;display:flex;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(11,31,58,.06);transition:transform .4s var(--ease),box-shadow .4s}
+.fact:hover{transform:translateX(10px);box-shadow:0 18px 40px rgba(11,31,58,.12)}
+.fact .ico{flex:0 0 54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--navy),var(--navy-3));display:grid;place-items:center;color:var(--gold-2);font-size:1.4rem}
+.fact h4{font-size:1rem;color:var(--navy)}
+.fact p{font-size:.88rem;color:var(--muted)}
+
+/* Stats */
+.stats{background:var(--navy);color:var(--cream);padding:90px 6vw;position:relative;overflow:hidden}
+.stats::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(var(--mint),transparent 70%);opacity:.15;top:-200px;right:-150px;animation:morph 18s ease-in-out infinite alternate}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;position:relative;z-index:1}
+.stat{text-align:center;padding:30px 10px;border-right:1px solid rgba(255,248,238,.12)}
+.stat:last-child{border-right:0}
+.stat .num{font-family:"Playfair Display",serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;color:var(--gold);line-height:1}
+.stat .num small{font-size:.5em;color:var(--gold-2)}
+.stat .lbl{margin-top:12px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,248,238,.7)}
+@media (max-width:800px){.stats-grid{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}}
+
+/* Timeline */
+.journey{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
+.timeline{position:relative;max-width:980px;margin:0 auto;padding:10px 0}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(var(--gold),var(--mint));transform:scaleY(0);transform-origin:top;transition:transform 2.2s var(--ease)}
+.timeline.in::before{transform:scaleY(1)}
+.tl-item{position:relative;width:50%;padding:0 46px 52px;opacity:0;transform:translateX(var(--dir,-60px));transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.tl-item:nth-child(even){margin-left:50%;--dir:60px}
+.tl-item:nth-child(odd){--dir:-60px}
+.tl-item.in{opacity:1;transform:none}
+.tl-item::before{content:"";position:absolute;top:26px;width:18px;height:18px;border-radius:50%;background:var(--cream);border:4px solid var(--gold);box-shadow:0 0 0 6px rgba(245,166,35,.2);z-index:2}
+.tl-item:nth-child(odd)::before{right:-10px}
+.tl-item:nth-child(even)::before{left:-10px}
+.tl-item.current::before{background:var(--mint);border-color:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,184,154,.6)}100%{box-shadow:0 0 0 18px rgba(46,184,154,0)}}
+.tl-card{background:#fff;border-radius:var(--radius);padding:26px 28px;box-shadow:0 18px 40px rgba(11,31,58,.08);transition:transform .4s var(--ease),box-shadow .4s}
+.tl-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 26px 55px rgba(11,31,58,.14)}
+.tl-date{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--mint);text-transform:uppercase;margin-bottom:8px}
+.tl-card h3{font-size:1.3rem;color:var(--navy);margin-bottom:4px}
+.tl-co{font-size:.9rem;color:var(--gold);font-weight:600;margin-bottom:10px}
+.tl-card ul{list-style:none;font-size:.9rem;color:var(--muted)}
+.tl-card li{padding-left:18px;position:relative;margin-bottom:6px}
+.tl-card li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+@media (max-width:760px){
+  .timeline::before{left:14px}
+  .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 0 44px;--dir:0px}
+  .tl-item::before,.tl-item:nth-child(odd)::before,.tl-item:nth-child(even)::before{left:4px;right:auto}
+}
+
+/* Expertise */
+.expertise{background:var(--navy);color:var(--cream)}
+.expertise .title{color:var(--cream)}
+.expertise .section-head p{color:rgba(255,248,238,.7)}
+.grid-8{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.spot{position:relative;background:var(--navy-2);border-radius:var(--radius);padding:32px 26px;overflow:hidden;border:1px solid rgba(255,248,238,.08);transition:transform .5s var(--ease),border-color .4s;transform-style:preserve-3d;will-change:transform}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(245,166,35,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.spot:hover::before{opacity:1}
+.spot:hover{border-color:rgba(245,166,35,.5)}
+.spot .n{font-family:"Playfair Display",serif;font-size:2.4rem;color:rgba(245,166,35,.35);font-weight:700;line-height:1;margin-bottom:14px;transition:color .4s,transform .5s var(--ease)}
+.spot:hover .n{color:var(--gold);transform:translateX(6px)}
+.spot h3{font-size:1.15rem;margin-bottom:10px;color:var(--cream)}
+.spot p{font-size:.86rem;color:rgba(255,248,238,.7);position:relative}
+.spot .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--mint));transition:width .8s var(--ease)}
+.spot:hover .bar{width:100%}
+@media (max-width:1000px){.grid-8{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid-8{grid-template-columns:1fr}}
+
+/* Impact */
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.impact{display:flex;gap:18px;padding:28px;background:#fff;border-radius:var(--radius);box-shadow:0 16px 40px rgba(11,31,58,.06);transition:transform .4s var(--ease)}
+.impact:hover{transform:translateY(-6px)}
+.impact svg{flex:0 0 40px;width:40px;height:40px}
+.impact path.tick{fill:none;stroke:var(--mint);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset 1.1s var(--ease) .2s}
+.impact circle.ring{fill:none;stroke:rgba(46,184,154,.25);stroke-width:2;stroke-dasharray:130;stroke-dashoffset:130;transition:stroke-dashoffset 1.4s var(--ease)}
+.impact.in path.tick,.impact.in circle.ring{stroke-dashoffset:0}
+.impact p{color:#2D3B52;font-size:.98rem}
+.impact p b{color:var(--navy)}
+@media (max-width:760px){.impact-grid{grid-template-columns:1fr}}
+
+/* Skills + Education */
+.skills{background:var(--cream-2)}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{padding:12px 22px;background:#fff;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:.92rem;color:var(--navy);box-shadow:0 6px 18px rgba(11,31,58,.05);opacity:0;transform:scale(.6) translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease),background .3s,color .3s}
+.chip.in{opacity:1;transform:none}
+.chip:hover{background:var(--navy);color:var(--gold-2);transform:translateY(-4px) rotate(-1deg)}
+.chip.hl{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.edu{margin-top:70px;display:flex;align-items:center;gap:26px;background:var(--navy);color:var(--cream);border-radius:var(--radius);padding:34px 36px;position:relative;overflow:hidden}
+.edu::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:30px solid rgba(46,184,154,.18);border-radius:50%;animation:spinSlow 16s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.edu .cap{flex:0 0 74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--gold-2));display:grid;place-items:center;font-size:2rem;color:var(--navy);animation:tilt 4s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.edu h3{font-size:1.35rem;color:var(--gold-2)}
+.edu p{color:rgba(255,248,238,.75);font-size:.95rem}
+
+/* Contact */
+.contact{background:linear-gradient(160deg,var(--navy-2),var(--navy));color:var(--cream);text-align:center;overflow:hidden}
+.contact .title{color:var(--cream)}
+.contact p.lead{max-width:600px;margin:0 auto 40px;color:rgba(255,248,238,.75)}
+.drop-wrap{position:relative;height:110px;margin:0 auto 20px;width:60px}
+.drop{position:absolute;left:50%;top:0;width:34px;height:44px;margin-left:-17px;background:linear-gradient(180deg,#fff,var(--gold-2));border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(45deg);box-shadow:0 8px 18px rgba(245,166,35,.45);animation:drip 2.4s ease-in infinite}
+.drop::after{content:"";position:absolute;inset:0;border-radius:inherit}
+@keyframes drip{0%{transform:translateY(-10px) rotate(45deg);opacity:0}15%{opacity:1}70%{transform:translateY(60px) rotate(45deg);opacity:1}100%{transform:translateY(80px) rotate(45deg) scale(.4);opacity:0}}
+.splash{position:absolute;left:50%;bottom:-6px;width:40px;height:12px;margin-left:-20px;border:2px solid var(--gold-2);border-radius:50%;animation:splash 2.4s ease-out infinite;opacity:0}
+@keyframes splash{0%,70%{transform:scale(.2);opacity:0}78%{opacity:1}100%{transform:scale(2.2);opacity:0}}
+.contact-cards{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:40px}
+.c-card{min-width:260px;padding:26px 28px;border-radius:var(--radius);background:rgba(255,248,238,.06);border:1px solid rgba(255,248,238,.12);transition:transform .4s var(--ease),background .4s;text-align:left}
+.c-card:hover{transform:translateY(-8px);background:rgba(255,248,238,.12)}
+.c-card .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin-bottom:8px}
+.c-card .v{font-size:1rem;color:var(--cream);word-break:break-word}
+.c-card a:hover{color:var(--gold-2)}
+.copy-btn{margin-top:14px;background:none;border:1px solid rgba(255,248,238,.4);color:var(--cream);padding:7px 14px;border-radius:999px;font:inherit;font-size:.78rem;cursor:pointer;transition:background .3s,color .3s}
+.copy-btn:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+footer{padding:26px;text-align:center;font-size:.8rem;color:rgba(255,248,238,.45);background:var(--navy);border-top:1px solid rgba(255,248,238,.08)}
+
+/* Magnetic buttons */
+.mag{transition:transform .3s var(--ease)}
+
+/* ---------- Mobile optimisation ---------- */
+.btn{min-height:48px}
+@media (max-width:860px){
+  /* the blur filter on the scrolled nav would trap the full-screen mobile menu, so drop it here */
+  nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--navy);padding:12px 5vw}
+  nav{padding:16px 5vw}
+  .hero{min-height:100vh;min-height:100svh;padding:110px 5vw 90px;gap:28px}
+  .hero h1{font-size:clamp(2.2rem,10vw,3rem)}
+  .role{font-size:1.05rem;height:auto;min-height:2em}
+  .hero p.lead{font-size:.95rem}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center}
+  .photo-wrap{width:min(300px,76vw)}
+  .orbit{inset:-34px}
+  .orbit text{font-size:9px;letter-spacing:3px}
+  .badge{font-size:.72rem;padding:9px 13px;gap:8px}
+  .badge b{font-size:1.1rem}
+  .badge.one{left:-4px;bottom:16px}
+  .badge.two{right:-4px;top:16px}
+  .marquee{transform:rotate(-1deg) scale(1.02)}
+  .marquee-track{font-size:1.05rem;gap:30px}
+  section{padding:80px 5vw}
+  .stats{padding:70px 5vw}
+  .title{font-size:clamp(1.8rem,7vw,2.4rem)}
+  .section-head{margin-bottom:40px}
+  .about-grid{gap:36px}
+  .quote{font-size:1.05rem;padding:22px}
+  .fact{padding:18px;gap:14px}
+  .fact .ico{flex-basis:46px;height:46px;font-size:1.2rem}
+  .timeline{padding:0}
+  .tl-card{padding:22px}
+  .tl-card h3{font-size:1.15rem}
+  .spot{padding:26px 22px}
+  .spot .n{font-size:2rem}
+  .impact{padding:22px}
+  .chips{gap:10px}
+  .chip{padding:10px 16px;font-size:.85rem}
+  .edu{flex-direction:column;align-items:flex-start;padding:28px 24px;gap:18px}
+  .edu .cap{flex:0 0 auto}
+  .drop-wrap{height:90px}
+  .contact-cards{flex-direction:column;align-items:stretch;gap:16px}
+  .c-card{min-width:0;width:100%;padding:22px}
+  .c-card .v{font-size:.95rem}
+  .c-card .v a{word-break:break-all}
+  .stat{padding:20px 6px}
+  .stat .lbl{font-size:.72rem;letter-spacing:.08em}
+}
+@media (max-width:480px){
+  .stats-grid{grid-template-columns:1fr 1fr;gap:4px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid rgba(255,248,238,.12)}
+  .stat:nth-child(2n){border-right:0}
+  .stat .num{font-size:2.4rem}
+  .hero-visual{margin-top:6px}
+  .scroll-hint{display:none}
+  .edu h3{font-size:1.2rem}
+  .copy-btn{min-height:36px}
+}
+
+@media (max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  section{padding:90px 6vw}
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="glass"><div class="milk"></div></div>
+  <div class="load-text">Pitlam Raghavender Das</div>
+</div>
+
+<div id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav">
+  <a href="#home" class="logo">PRD<span>.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <canvas id="drops"></canvas>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="hero-text">
+    <div class="eyebrow">Business Leader &middot; Hyderabad</div>
+    <h1 id="heroName">Pitlam <span class="gold">Raghavender</span> Das</h1>
+    <div class="role">
+      <span class="role-type" id="typed"></span><span class="caret"></span>
+    </div>
+    <p class="lead">Over 20 years of building businesses, leading multi-location retail networks and driving growth through sales, marketing, franchise development and B2B / B2G partnerships.</p>
+    <div class="hero-cta">
+      <a href="#journey" class="btn btn-gold mag">View my journey <span class="arrow">&rarr;</span></a>
+      <a href="#contact" class="btn btn-ghost mag">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="photo-wrap" id="photoWrap">
+      <div class="photo-frame"></div>
+      <div class="orbit">
+        <svg viewBox="0 0 300 300">
+          <defs><path id="circlePath" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs>
+          <text><textPath href="#circlePath">Managing Director &bull; Business Head &bull; Growth Leader &bull;</textPath></text>
+        </svg>
+      </div>
+      <img class="photo" src="img/photo.jpg" alt="Pitlam Raghavender Das">
+      <div class="badge one"><b>20+</b> Years in business</div>
+      <div class="badge two"><b>10</b> Franchise outlets</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint"></div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Business Strategy</span><span>P&amp;L Management</span><span>Franchise Development</span><span>B2B &amp; B2G Growth</span><span>Supply Chain</span><span>Team Leadership</span><span>Digital Marketing</span><span>Retail Operations</span>
+    <span>Business Strategy</span><span>P&amp;L Management</span><span>Franchise Development</span><span>B2B &amp; B2G Growth</span><span>Supply Chain</span><span>Team Leadership</span><span>Digital Marketing</span><span>Retail Operations</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <span class="kicker reveal">About me</span>
+      <h2 class="title reveal">Leading business from <em>strategy</em> to the shop floor</h2>
+      <p class="body reveal">Business leader with <strong>20+ years of experience</strong> in business management, commercial operations, sales, marketing, retail expansion and franchise development. Experienced in establishing and managing business operations, overseeing multi-location retail networks and directing cross-functional teams.</p>
+      <p class="body reveal">Currently serving as <strong>Managing Director</strong>, overseeing <strong>10 franchise outlets</strong> and a workforce of <strong>30 employees</strong>, with strong capability in P&amp;L oversight, distributor networks, procurement, production and supply chain.</p>
+      <p class="body reveal">Practical experience in social media marketing, brand promotion, digital customer engagement, lead generation and promotional campaign management.</p>
+      <div class="quote reveal zoom">"Combining strategic planning with hands-on operational leadership to drive sustainable business growth."</div>
+    </div>
+    <div class="facts">
+      <div class="fact reveal from-right d1"><div class="ico">&#127970;</div><div><h4>Franchise &amp; Retail</h4><p>Establish, operate and scale outlet networks</p></div></div>
+      <div class="fact reveal from-right d2"><div class="ico">&#128200;</div><div><h4>P&amp;L and Finance</h4><p>Budgeting, cost control and investment decisions</p></div></div>
+      <div class="fact reveal from-right d3"><div class="ico">&#129309;</div><div><h4>B2B &amp; B2G Relations</h4><p>Corporate, institutional and government partners</p></div></div>
+      <div class="fact reveal from-right d4"><div class="ico">&#128226;</div><div><h4>Digital Promotion</h4><p>Social media, WhatsApp and lead generation</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding:90px 6vw">
+  <div class="stats-grid">
+    <div class="stat reveal zoom"><div class="num"><span class="count" data-target="20">0</span><small>+</small></div><div class="lbl">Years of experience</div></div>
+    <div class="stat reveal zoom d1"><div class="num"><span class="count" data-target="10">0</span></div><div class="lbl">Franchise outlets</div></div>
+    <div class="stat reveal zoom d2"><div class="num"><span class="count" data-target="30">0</span><small>+</small></div><div class="lbl">Team members led</div></div>
+    <div class="stat reveal zoom d3"><div class="num"><span class="count" data-target="1.40" data-dec="2">0</span><small>Cr</small></div><div class="lbl">Investment managed</div></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="section-head reveal">
+    <span class="kicker">Career journey</span>
+    <h2 class="title">Twenty-five years of <em>building</em></h2>
+    <p>From call centre operations to running a franchise network, each role has added to a broad base of business, sales and leadership experience.</p>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-item current">
+      <div class="tl-card">
+        <span class="tl-date">12/2023 &ndash; Present</span>
+        <h3>Managing Director</h3>
+        <div class="tl-co">De Stoffels Creamery Pvt. Ltd. &middot; Hyderabad</div>
+        <ul>
+          <li>Oversee 10 Vijaya Dairy Telangana franchise parlours at BPP HMDA, Necklace Road</li>
+          <li>Lead outlet promotion through social media, launches, offers and seasonal campaigns</li>
+          <li>Manage a workforce of 30 employees and business investments</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">12/2018 &ndash; 12/2023</span>
+        <h3>Freelancer / Operations Head</h3>
+        <div class="tl-co">Satataga Pvt. Ltd. &middot; Start-up Operations</div>
+        <ul>
+          <li>Ran the full social media cycle: strategy, content, campaigns and lead conversion</li>
+          <li>Generated leads through Facebook, Instagram and WhatsApp marketing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">12/2011 &ndash; 12/2017</span>
+        <h3>Marketing Manager</h3>
+        <div class="tl-co">Business Communication Network Solutions &middot; India</div>
+        <ul><li>Led marketing initiatives and brand communication for client businesses</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">01/2009 &ndash; 10/2011</span>
+        <h3>Store In-Charge</h3>
+        <div class="tl-co">Om Sai Ram Dress Materials and Sarees &middot; Hyderabad</div>
+        <ul><li>Managed day-to-day store operations, sales and customer service</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">04/2004 &ndash; 11/2008</span>
+        <h3>Team Leader &ndash; Business Development</h3>
+        <div class="tl-co">SSR Infocom Pvt. Ltd. &middot; Call Centre Services</div>
+        <ul>
+          <li>Led a 20+ member sales and marketing workforce, including telecalling and sales executives</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">12/2001 &ndash; 03/2004</span>
+        <h3>Call Centre Executive</h3>
+        <div class="tl-co">Rudraksha ITES &middot; Hyderabad</div>
+        <ul><li>Customer engagement and call handling across client accounts</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <span class="tl-date">06/2000 &ndash; 11/2001</span>
+        <h3>Business Development Executive</h3>
+        <div class="tl-co">Status Solutions Pvt. Ltd. &middot; Hyderabad</div>
+        <ul><li>Started the business development career: prospecting and client outreach</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-head reveal">
+    <span class="kicker" style="color:var(--gold-2)">Areas of expertise</span>
+    <h2 class="title">Where I <em>create value</em></h2>
+    <p>Eight disciplines I bring to every business, from the boardroom to the counter.</p>
+  </div>
+  <div class="grid-8">
+    <div class="spot reveal d1"><div class="n">01</div><h3>Business Leadership</h3><p>Strategy, organisational planning, expansion plans and commercial development.</p><span class="bar"></span></div>
+    <div class="spot reveal d2"><div class="n">02</div><h3>Business Development</h3><p>Customer acquisition, market penetration, channel partners and distributor networks.</p><span class="bar"></span></div>
+    <div class="spot reveal d3"><div class="n">03</div><h3>Sales &amp; Marketing</h3><p>Sales execution, promotional schemes, lead qualification and social campaigns.</p><span class="bar"></span></div>
+    <div class="spot reveal d4"><div class="n">04</div><h3>Franchise Operations</h3><p>Opening, refurbishing and running a multi-location retail network.</p><span class="bar"></span></div>
+    <div class="spot reveal d1"><div class="n">05</div><h3>Financial Management</h3><p>Budgeting, operating costs, investment planning and commercial performance.</p><span class="bar"></span></div>
+    <div class="spot reveal d2"><div class="n">06</div><h3>Production &amp; Supply Chain</h3><p>Procurement, supplier negotiation, stock planning and quality oversight.</p><span class="bar"></span></div>
+    <div class="spot reveal d3"><div class="n">07</div><h3>Workforce Leadership</h3><p>Recruitment, training, performance management and team workflows.</p><span class="bar"></span></div>
+    <div class="spot reveal d4"><div class="n">08</div><h3>Client &amp; Stakeholder</h3><p>Government, institutional and corporate relationships, plus web project coordination.</p><span class="bar"></span></div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="about" id="impact">
+  <div class="section-head reveal">
+    <span class="kicker">Key achievements</span>
+    <h2 class="title">Results that <em>speak</em></h2>
+  </div>
+  <div class="impact-grid">
+    <div class="impact reveal" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Established and currently oversee <b>10 Vijaya Dairy Telangana franchise parlours</b> at BPP HMDA, Necklace Road, Hyderabad.</p>
+    </div>
+    <div class="impact reveal d1" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Managed approximately <b>1.40 crore</b> in investment towards outlet establishment, refurbishment and brand upgrades.</p>
+    </div>
+    <div class="impact reveal" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Managed end-to-end <b>ice cream production operations</b> for the Vijaya Dairy Telangana brand.</p>
+    </div>
+    <div class="impact reveal d1" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Developed <b>distributor networks</b>, commercial schemes and market expansion initiatives.</p>
+    </div>
+    <div class="impact reveal" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Led <b>B2B and B2G business</b> activities with institutional customers and government stakeholders.</p>
+    </div>
+    <div class="impact reveal d1" data-draw>
+      <svg viewBox="0 0 40 40"><circle class="ring" cx="20" cy="20" r="20" transform="rotate(-90 20 20)"/><path class="tick" d="M11 21 L18 28 L30 13"/></svg>
+      <p>Used <b>social media marketing</b> to generate leads and increase brand visibility for start-up and retail businesses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS + EDUCATION -->
+<section class="skills" id="skills">
+  <div class="section-head reveal">
+    <span class="kicker">Skills &amp; tools</span>
+    <h2 class="title">Tools of the <em>trade</em></h2>
+  </div>
+  <div class="chips" id="chips">
+    <span class="chip hl">Microsoft Excel (Advanced)</span>
+    <span class="chip">Excel Dashboards</span>
+    <span class="chip">Business Performance Reporting</span>
+    <span class="chip">Microsoft PowerPoint</span>
+    <span class="chip">Microsoft Office Suite</span>
+    <span class="chip">Presentation Development</span>
+    <span class="chip">Digital Marketing Coordination</span>
+    <span class="chip">Social Media Campaign Management</span>
+    <span class="chip">Facebook &amp; Instagram Promotion</span>
+    <span class="chip">WhatsApp Marketing</span>
+    <span class="chip">Content Planning</span>
+    <span class="chip">Promotional Campaigns</span>
+    <span class="chip">Client Acquisition</span>
+    <span class="chip">Vendor Negotiation</span>
+    <span class="chip">Inventory &amp; Cost Control</span>
+    <span class="chip">Team Training</span>
+  </div>
+  <div class="edu reveal zoom">
+    <div class="cap">&#127891;</div>
+    <div>
+      <h3>Bachelor of Business Administration (BBA)</h3>
+      <p>Foundation in management, finance and business operations that supports the commercial work above.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="drop-wrap">
+    <div class="drop"></div>
+    <div class="splash"></div>
+  </div>
+  <span class="kicker" style="color:var(--gold-2)">Let's connect</span>
+  <h2 class="title">Ready to grow <em>together</em>?</h2>
+  <p class="lead">Open to business development, franchise, operations and leadership conversations.</p>
+  <div class="contact-cards">
+    <div class="c-card reveal from-left">
+      <div class="k">Phone</div>
+      <div class="v"><a href="tel:+917396191172">+91 73961 91172</a></div>
+      <button class="copy-btn" data-copy="+917396191172">Copy number</button>
+    </div>
+    <div class="c-card reveal zoom d1">
+      <div class="k">Email</div>
+      <div class="v"><a href="mailto:raghavenderdaspitlam@gmail.com">raghavenderdaspitlam@gmail.com</a></div>
+      <button class="copy-btn" data-copy="raghavenderdaspitlam@gmail.com">Copy email</button>
+    </div>
+    <div class="c-card reveal from-right d2">
+      <div class="k">Location</div>
+      <div class="v">Hyderabad, Telangana, India</div>
+    </div>
+  </div>
+  <footer>&copy; <span id="yr"></span> Pitlam Raghavender Das &middot; Managing Director &amp; Business Leader</footer>
+</section>
+
+<script>
+/* ---------- Preloader ---------- */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('preloader').classList.add('done'),1900));
+
+/* ---------- Split hero name into animated letters ---------- */
+(function(){
+  const h=document.getElementById('heroName');
+  let i=0;
+  const walk=(node)=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        [...n.textContent].forEach(c=>{
+          const s=document.createElement('span');
+          s.className='ch';
+          s.textContent=c===' '?'\u00A0':c;
+          s.style.animationDelay=(0.25+i*0.035)+'s';
+          i++;
+          frag.appendChild(s);
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1){walk(n);}
+    });
+  };
+  walk(h);
+})();
+
+/* ---------- Typewriter role ---------- */
+(function(){
+  const words=['Managing Director','Business Head','Business Development Leader','Operations & Growth Leader'];
+  const el=document.getElementById('typed');
+  let w=0,c=0,del=false;
+  function tick(){
+    const word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c<word.length){c++;return setTimeout(tick,85);}
+    if(!del&&c===word.length){del=true;return setTimeout(tick,1600);}
+    if(del&&c>0){c--;return setTimeout(tick,40);}
+    del=false;w=(w+1)%words.length;setTimeout(tick,300);
+  }
+  setTimeout(tick,1300);
+})();
+
+/* ---------- Hero: falling milk drops canvas ---------- */
+(function(){
+  const cv=document.getElementById('drops');
+  const ctx=cv.getContext('2d');
+  let W,H,drops=[];
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;}
+  function make(){return{x:Math.random()*W,y:-Math.random()*H,r:Math.random()*3+1,v:Math.random()*1.2+.5,a:Math.random()*.5+.2,s:Math.random()*Math.PI*2}}
+  function init(){size();drops=Array.from({length:Math.min(70,Math.floor(W/22))},make);}
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    drops.forEach(d=>{
+      d.y+=d.v; d.s+=.02; d.x+=Math.sin(d.s)*.3;
+      if(d.y>H+10){Object.assign(d,make(),{y:-10});}
+      ctx.beginPath();
+      ctx.ellipse(d.x,d.y,d.r*.8,d.r*1.2,0,0,Math.PI*2);
+      const g=ctx.createRadialGradient(d.x-d.r*.3,d.y-d.r*.3,0,d.x,d.y,d.r*1.5);
+      g.addColorStop(0,'rgba(255,255,255,'+d.a+')');
+      g.addColorStop(1,'rgba(255,203,107,0)');
+      ctx.fillStyle=g;ctx.fill();
+    });
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame);
+  }
+  init();frame();
+  addEventListener('resize',init);
+})();
+
+/* ---------- Sticky nav + progress bar + active link ---------- */
+(function(){
+  const nav=document.getElementById('nav');
+  const bar=document.getElementById('progress');
+  const links=[...document.querySelectorAll('.nav-links a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  addEventListener('scroll',()=>{
+    const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(y/max*100)+'%';
+    nav.classList.toggle('scrolled',y>60);
+    let idx=0;
+    secs.forEach((s,i)=>{if(s&&s.offsetTop-220<=y)idx=i;});
+    links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+  },{passive:true});
+  const menu=document.getElementById('menuBtn'),nl=document.getElementById('navLinks');
+  menu.addEventListener('click',()=>nl.classList.toggle('open'));
+  links.forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
+})();
+
+/* ---------- Reveal on scroll (+ triggers for timeline, chips, impact, quote) ---------- */
+(function(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target;
+      el.classList.add('in');
+      if(el.classList.contains('count-box')) runCount(el);
+      io.unobserve(el);
+    });
+  },{threshold:.18,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal,.timeline,.tl-item,[data-draw],.quote').forEach(el=>io.observe(el));
+  // chips: stagger
+  const chipIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.chip').forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*70));chipIO.disconnect();}}),{threshold:.2});
+  chipIO.observe(document.getElementById('chips'));
+  // timeline items staggered
+  const tlIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.tl-item').forEach((t,i)=>setTimeout(()=>t.classList.add('in'),i*180));tlIO.disconnect();}}),{threshold:.1});
+  tlIO.observe(document.getElementById('timeline'));
+  document.querySelectorAll('.tl-item').forEach(t=>io.unobserve(t));
+})();
+
+/* ---------- Counters ---------- */
+function runCount(el){}
+(function(){
+  const nums=document.querySelectorAll('.count');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target, target=parseFloat(el.dataset.target), dec=+(el.dataset.dec||0), dur=2200;
+    const start=performance.now();
+    const ease=t=>t===1?1:1-Math.pow(2,-10*t);
+    function step(now){
+      const p=Math.min((now-start)/dur,1);
+      el.textContent=(target*ease(p)).toFixed(dec);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    io.unobserve(el);
+  }),{threshold:.5});
+  nums.forEach(n=>io.observe(n));
+})();
+
+/* ---------- Expertise cards: spotlight + 3D tilt ---------- */
+document.querySelectorAll('.spot').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    card.style.setProperty('--mx',x+'px');
+    card.style.setProperty('--my',y+'px');
+    const rx=((y/r.height)-.5)*-8, ry=((x/r.width)-.5)*8;
+    card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+
+/* ---------- Hero photo: 3D tilt that follows the cursor ---------- */
+(function(){
+  const wrap=document.getElementById('photoWrap');
+  if(!matchMedia('(hover:hover)').matches)return;
+  wrap.addEventListener('mousemove',e=>{
+    const r=wrap.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    wrap.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;
+  });
+  wrap.addEventListener('mouseleave',()=>wrap.style.transform='');
+})();
+
+/* ---------- Magnetic buttons ---------- */
+document.querySelectorAll('.mag').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+    b.style.transform=`translate(${x*.22}px,${y*.3}px)`;
+  });
+  b.addEventListener('mouseleave',()=>b.style.transform='');
+});
+
+/* ---------- Custom cursor ---------- */
+(function(){
+  const c=document.getElementById('cursor');
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  let mx=innerWidth/2,my=innerHeight/2,x=mx,y=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){
+    x+=(mx-x)*.2;y+=(my-y)*.2;
+    c.style.left=x+'px';c.style.top=y+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button,.spot,.fact,.tl-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>c.classList.add('big'));
+    el.addEventListener('mouseleave',()=>c.classList.remove('big'));
+  });
+})();
+
+/* ---------- Copy buttons ---------- */
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click',async()=>{
+    const txt=btn.dataset.copy, old=btn.textContent;
+    try{
+      await navigator.clipboard.writeText(txt);
+      btn.textContent='Copied!';
+    }catch(err){
+      btn.textContent=txt;
+    }
+    setTimeout(()=>btn.textContent=old,1600);
+  });
+});
+
+/* ---------- Footer year ---------- */
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
